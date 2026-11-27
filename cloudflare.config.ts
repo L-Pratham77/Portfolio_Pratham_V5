@@ -2,7 +2,7 @@ import { defineConfig } from "cf/config";
 
 export default defineConfig({
   worker: {
-    "name": "pratham-sharma-portfolio",
+    "name": "portfolio-pratham-v5",
     "compatibilityDate": "2026-09-21",
     "observability": {
       "enabled": true
