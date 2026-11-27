@@ -74,8 +74,8 @@ export interface AchievementItem {
 export const KYBER_THEMES: KyberTheme[] = [
   {
     id: 'cyan',
-    label: 'Kyber Cyan',
-    faction: 'Jedi Holocron',
+    label: 'Electric Cyan',
+    faction: 'Deep Blue',
     primary: '#00e5ff',
     secondary: '#3b82f6',
     lightPrimary: '#0369a1',
@@ -84,8 +84,8 @@ export const KYBER_THEMES: KyberTheme[] = [
   },
   {
     id: 'crimson',
-    label: 'Sith Crimson',
-    faction: 'Dark Side',
+    label: 'Crimson Red',
+    faction: 'High Contrast',
     primary: '#ff2a55',
     secondary: '#f97316',
     lightPrimary: '#be123c',
@@ -94,8 +94,8 @@ export const KYBER_THEMES: KyberTheme[] = [
   },
   {
     id: 'amber',
-    label: 'Beskar Amber',
-    faction: 'Sentinel Gold',
+    label: 'Amber Gold',
+    faction: 'Warm Accent',
     primary: '#f59e0b',
     secondary: '#ef4444',
     lightPrimary: '#b45309',
@@ -104,8 +104,8 @@ export const KYBER_THEMES: KyberTheme[] = [
   },
   {
     id: 'emerald',
-    label: 'Consular Emerald',
-    faction: 'Force Matrix',
+    label: 'Emerald Green',
+    faction: 'Teal Accent',
     primary: '#10b981',
     secondary: '#06b6d4',
     lightPrimary: '#047857',
@@ -199,7 +199,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'delta-robot',
-    codename: 'UNIT // DELTA-3DOF',
+    codename: 'PROJECT 01 // ROBOTICS',
     title: 'Master–Slave Teleoperation of a 3-DOF Delta Parallel Robot',
     period: '01/2026 – Present',
     subtitle: 'Embedded Systems | Robotics | Control Systems | STM32',
@@ -227,12 +227,12 @@ export const PROJECTS: ProjectItem[] = [
       'Developed a Python-based monitoring dashboard for real-time joint angles, Cartesian XYZ coordinates, and sensor telemetry.',
       'Implemented UART/Wi-Fi communication with UDP-based telemetry, achieving sub-100 ms master-to-slave latency during testing.',
     ],
-    link: 'https://github.com/L-Pratham77',
-    linkLabel: 'View GitHub Archive',
+    link: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    linkLabel: 'View Project Files',
   },
   {
     id: 'xai-rover',
-    codename: 'UNIT // AGRI-RECON XAI',
+    codename: 'PROJECT 02 // AI & ROBOTICS',
     title: 'XAI Autonomous Rover and Robotic Arm for Disease and Pest Detection In Crops',
     period: '06/2025',
     subtitle: 'ROS2 | Python | YOLOv8 | ResNet | OpenCV | Raspberry Pi 5 | Explainable AI',
@@ -259,12 +259,12 @@ export const PROJECTS: ProjectItem[] = [
       'Trained and evaluated 5 CNN architectures on 13,011 images across 15 wheat disease categories; SE-ResNet18 achieved 84.84% test accuracy and 80.20% weighted F1-score, outperforming the baseline CNN by 34.84 percentage points.',
       'Integrated LIME explainability for disease predictions (confidence >= 0.6), enabling visual identification of disease-relevant image regions and automated classification-result logging.',
     ],
-    link: 'https://github.com/L-Pratham77',
-    linkLabel: 'View GitHub Archive',
+    link: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    linkLabel: 'View Project Files',
   },
   {
     id: 'drone-dfta',
-    codename: 'UNIT // AERO-PIXHAWK',
+    codename: 'PROJECT 03 // AEROSPACE & UAV',
     title: 'Drone Flight Technology Bootcamp',
     period: '08/2025',
     subtitle: 'SwaYaan & MeitY',
@@ -290,12 +290,12 @@ export const PROJECTS: ProjectItem[] = [
       'Configured ESC–BLDC motor interfacing, RC communication, telemetry systems, and flight calibration procedures.',
       'Learned autonomous flight operations including waypoint navigation, altitude hold, and return-to-home functionality. Also studied DGCA drone safety regulations, UAV classifications, and no-fly zone compliance.',
     ],
-    link: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
-    linkLabel: 'View DFTA Credentials',
+    link: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    linkLabel: 'View Project Files',
   },
   {
     id: 'quantum-ml',
-    codename: 'UNIT // KYBER-QML',
+    codename: 'PROJECT 04 // QUANTUM ML',
     title: 'Quantum Machine Learning – Quantum SVM, KNN and Neural Network Implementations',
     period: '12/2024',
     subtitle: 'Python | Qiskit | Quantum Computing | Machine Learning | Scikit-learn',
@@ -320,8 +320,8 @@ export const PROJECTS: ProjectItem[] = [
       'Experimented with quantum KNN, SWAP-test similarity estimation, and Variational Quantum Classifiers.',
       'Explored hybrid quantum-classical learning, quantum feature encoding, and circuit optimization.',
     ],
-    link: 'https://github.com/L-Pratham77',
-    linkLabel: 'View GitHub Archive',
+    link: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    linkLabel: 'View Project Files',
   },
 ];
 
@@ -483,7 +483,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'MSME - Technology Center',
     description:
       'Python programming with data science applications by MSME - Technology center.',
-    url: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    url: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
   },
   {
     id: 'cert-qml',
@@ -491,7 +491,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'Faculty Development Program',
     description:
       'Certification in quantum ML : theory, implementation and practical application.',
-    url: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    url: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
   },
   {
     id: 'cert-mobile',
@@ -499,14 +499,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'WhiteHat Jr',
     description:
       'Certification for developing applications on iOS and Android platforms by WhiteHat Jr.',
-    url: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    url: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
   },
   {
     id: 'cert-game',
     title: 'Certified Game Developer',
     issuer: 'WhiteHat Jr',
     description: 'Certification in game development by WhiteHat Jr.',
-    url: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    url: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
   },
   {
     id: 'cert-uiux',
@@ -514,19 +514,19 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'WhiteHat Jr',
     description:
       'Certification in user interface and user experience design by WhiteHat Jr.',
-    url: 'https://drive.google.com/drive/folders/1GavRvVgQWoYV2-B-nk8QJlxdS6vGNFCp',
+    url: 'https://drive.google.com/drive/folders/1ZG3qce9-zCwdvs8f8mCYctG9PcZqfV3N',
   },
 ];
 
 export const NAV_SECTIONS = [
   { id: 'home', label: 'Home', sector: '01' },
-  { id: 'about', label: 'Dossier', sector: '02' },
+  { id: 'about', label: 'Education', sector: '02' },
   { id: 'experience', label: 'Experience', sector: '03' },
-  { id: 'projects', label: 'Missions', sector: '04' },
-  { id: 'skills', label: 'Arsenal', sector: '05' },
-  { id: 'certifications', label: 'Honors', sector: '06' },
+  { id: 'projects', label: 'Projects', sector: '04' },
+  { id: 'skills', label: 'Skills', sector: '05' },
+  { id: 'certifications', label: 'Certifications', sector: '06' },
   { id: 'github', label: 'GitHub', sector: '07' },
-  { id: 'contact', label: 'Comms', sector: '08' },
+  { id: 'contact', label: 'Contact', sector: '08' },
 ] as const;
 
 export const TOTAL_SKILL_COUNT = SKILL_CATEGORIES.reduce(

@@ -15,17 +15,17 @@
   --on-kyber: #04070e;
   --beskar-gold: #f59e0b;
 
-  /* Deep Space Cosmos HoloNet base (rich galactic indigo/violet nebula + blueprint grid) */
-  --bg: #030510;
-  --bg-elevated: rgba(9, 13, 30, 0.76);
-  --bg-elevated-strong: rgba(10, 15, 36, 0.92);
-  --grid-line: rgba(148, 197, 255, 0.042);
-  --border: rgba(148, 179, 255, 0.14);
+  /* Ultra-Dark Abyssal Space Blue base + crisp blueprint grid */
+  --bg: #01030b;
+  --bg-elevated: rgba(3, 8, 22, 0.82);
+  --bg-elevated-strong: rgba(4, 10, 26, 0.94);
+  --grid-line: rgba(96, 165, 250, 0.04);
+  --border: rgba(96, 148, 250, 0.15);
   --border-accent: rgba(0, 229, 255, 0.36);
 
   --text: #eef4ff;
-  --text-muted: #a1b2d1;
-  --text-dim: #6f82a8;
+  --text-muted: #9eb3d6;
+  --text-dim: #647ca6;
 
   --font-display: 'Orbitron', 'Outfit', sans-serif;
   --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -116,11 +116,11 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 60% at 16% 12%, rgba(76, 29, 149, 0.28), transparent 62%),
-    radial-gradient(ellipse 70% 55% at 86% 24%, rgba(29, 78, 216, 0.24), transparent 60%),
-    radial-gradient(ellipse 65% 55% at 72% 84%, rgba(109, 40, 217, 0.2), transparent 64%),
-    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(14, 116, 144, 0.18), transparent 62%),
-    linear-gradient(180deg, #030510 0%, #06091e 48%, #040615 100%),
+    radial-gradient(ellipse 80% 60% at 16% 12%, rgba(9, 28, 78, 0.38), transparent 62%),
+    radial-gradient(ellipse 72% 55% at 86% 24%, rgba(7, 24, 68, 0.34), transparent 60%),
+    radial-gradient(ellipse 68% 55% at 72% 84%, rgba(6, 20, 56, 0.3), transparent 64%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(8, 34, 78, 0.24), transparent 62%),
+    linear-gradient(180deg, #01030a 0%, #020718 50%, #01040e 100%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
@@ -180,7 +180,7 @@ a {
   background: radial-gradient(
     460px circle at var(--mx, -999px) var(--my, -999px),
     var(--kyber-soft),
-    rgba(99, 102, 241, 0.06) 40%,
+    rgba(29, 78, 216, 0.08) 40%,
     transparent 72%
   );
   mix-blend-mode: screen;

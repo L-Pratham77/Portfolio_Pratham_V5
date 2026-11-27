@@ -25,11 +25,11 @@ interface Star {
 }
 
 const STAR_PALETTE = [
-  '226, 240, 255', // blue-white giant
-  '191, 219, 254', // ice sapphire
+  '226, 240, 255', // ice blue-white
+  '191, 219, 254', // pale sapphire
+  '147, 197, 253', // deep sky blue
   '255, 255, 255', // crisp white star
-  '216, 180, 254', // cosmic violet tint
-  '254, 240, 199', // distant warm star
+  '186, 230, 253', // cyan-blue star
 ];
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -202,13 +202,13 @@ export const PolygonStage: React.FC<PolygonStageProps> = ({
 
       ctx.clearRect(0, 0, width, height);
 
-      // 0. Deep-space cosmic nebula clouds (dark mode only)
+      // 0. Darkest-blue deep-space ambient clouds (dark mode only)
       if (!isLight) {
         const neb1X = width * 0.2 + smoothMouseX * -18;
         const neb1Y = height * 0.24 - smoothScroll * 90 + smoothMouseY * -14;
         const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, Math.max(width, height) * 0.48);
-        neb1.addColorStop(0, 'rgba(79, 70, 229, 0.14)');
-        neb1.addColorStop(0.5, 'rgba(30, 58, 138, 0.07)');
+        neb1.addColorStop(0, 'rgba(12, 34, 88, 0.22)');
+        neb1.addColorStop(0.5, 'rgba(6, 18, 52, 0.12)');
         neb1.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = neb1;
         ctx.fillRect(0, 0, width, height);
@@ -216,8 +216,8 @@ export const PolygonStage: React.FC<PolygonStageProps> = ({
         const neb2X = width * 0.82 + smoothMouseX * 22;
         const neb2Y = height * 0.68 - smoothScroll * 60 + smoothMouseY * 16;
         const neb2 = ctx.createRadialGradient(neb2X, neb2Y, 10, neb2X, neb2Y, Math.max(width, height) * 0.45);
-        neb2.addColorStop(0, 'rgba(126, 34, 206, 0.13)');
-        neb2.addColorStop(0.55, `rgba(${sr}, ${sg}, ${sb}, 0.06)`);
+        neb2.addColorStop(0, 'rgba(8, 26, 72, 0.2)');
+        neb2.addColorStop(0.55, `rgba(${sr}, ${sg}, ${sb}, 0.05)`);
         neb2.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = neb2;
         ctx.fillRect(0, 0, width, height);
@@ -308,10 +308,10 @@ export const PolygonStage: React.FC<PolygonStageProps> = ({
       }
       ctx.restore();
 
-      // 4. Render 64 3D faceted polygons with flat specular + kyber edge luminescence
-      const baseHullR = isLight ? 206 : 15;
-      const baseHullG = isLight ? 218 : 23;
-      const baseHullB = isLight ? 234 : 42;
+      // 4. Render 64 3D faceted polygons with flat specular + edge luminescence
+      const baseHullR = isLight ? 206 : 6;
+      const baseHullG = isLight ? 218 : 14;
+      const baseHullB = isLight ? 234 : 34;
 
       for (const tri of state.projected) {
         const [x1, y1, x2, y2, x3, y3] = tri.points;

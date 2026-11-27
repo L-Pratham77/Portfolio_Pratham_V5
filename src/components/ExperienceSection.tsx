@@ -7,7 +7,7 @@ export const ExperienceSection: React.FC = () => {
     <section id="experience" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">SECTOR 03 // FIELD DEPLOYMENT</span>
+          <span className="section-tag">03 // EXPERIENCE</span>
           <h2 className="section-title">Professional Experience</h2>
           <p className="section-subtitle">
             Aerospace telemetry, autonomous control loops, CFD/FEA rocket fin analysis, and resilience systems engineering.

@@ -43,7 +43,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <p className="hero-kicker">
-            HOLONET DOSSIER // SECTOR 01 — {PROFILE.location.toUpperCase()}
+            PORTFOLIO &amp; CV // {PROFILE.location.toUpperCase()}
           </p>
 
           <h1 className="hero-title">
@@ -63,7 +63,7 @@ export const HeroSection: React.FC = () => {
           <div className="hero-actions">
             <a href="#projects" className="btn btn-primary">
               <Rocket size={17} />
-              <span>Explore Missions</span>
+              <span>View Projects</span>
             </a>
             <a
               href={PROFILE.resumePdfUrl}
@@ -122,11 +122,11 @@ export const HeroSection: React.FC = () => {
           <div className="hero-stats">
             <div className="stat-cell holo-panel">
               <span className="stat-value">{PROJECTS.length}</span>
-              <span className="stat-label">Flagship Builds</span>
+              <span className="stat-label">Featured Projects</span>
             </div>
             <div className="stat-cell holo-panel">
               <span className="stat-value">{TOTAL_SKILL_COUNT}+</span>
-              <span className="stat-label">Tech Arsenal</span>
+              <span className="stat-label">Technical Skills</span>
             </div>
             <div className="stat-cell holo-panel">
               <span className="stat-value">{CERTIFICATIONS.length}</span>
@@ -139,7 +139,7 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right visual framing spacer so the 3D Holocron shines on desktop */}
+        {/* Right visual framing spacer so the 3D polygon sculpture shines on desktop */}
         <div className="hero-visual-callout" aria-hidden="true">
           <div className="holo-callout-badge">
             <Cpu size={14} />
@@ -148,8 +148,8 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      <a href="#about" className="scroll-cue" aria-label="Scroll down to watch polygons morph">
-        <span>SCROLL TO ASSEMBLE NEXT SCHEMATIC</span>
+      <a href="#about" className="scroll-cue" aria-label="Scroll down to view education and experience">
+        <span>SCROLL TO EXPLORE</span>
         <ChevronDown size={18} />
       </a>
     </section>

@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </ul>
 
         <div className="nav-controls">
-          {/* Kyber Crystal Accent Selector */}
+          {/* Accent Color Selector */}
           <div className="kyber-picker-wrap" ref={kyberRef}>
             <button
               type="button"
@@ -135,8 +135,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setKyberMenuOpen((v) => !v)}
               aria-expanded={kyberMenuOpen}
               aria-haspopup="menu"
-              aria-label="Change Kyber crystal accent color"
-              title={`Kyber Crystal: ${currentKyber.label}`}
+              aria-label="Change accent color theme"
+              title={`Accent Theme: ${currentKyber.label}`}
             >
               <Sparkles size={15} />
               <span
@@ -149,8 +149,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </button>
             {kyberMenuOpen && (
-              <div className="kyber-dropdown" role="menu" aria-label="Kyber Crystal themes">
-                <div className="kyber-dropdown-title">KYBER CRYSTAL</div>
+              <div className="kyber-dropdown" role="menu" aria-label="Accent color themes">
+                <div className="kyber-dropdown-title">ACCENT THEME</div>
                 {KYBER_THEMES.map((t) => {
                   const swatch = lightMode ? t.lightPrimary : t.primary;
                   return (
@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="control-btn"
             onClick={onToggleLightMode}
             aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
-            title={lightMode ? 'Dark Side (Obsidian)' : 'Republic Archive (Light)'}
+            title={lightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
             {lightMode ? <Moon size={16} /> : <Sun size={16} />}
           </button>

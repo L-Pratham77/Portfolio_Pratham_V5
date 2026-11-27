@@ -104,8 +104,8 @@ export const GithubSection: React.FC = () => {
     <section id="github" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">SECTOR 07 // OPEN-SOURCE ARCHIVE</span>
-          <h2 className="section-title">GitHub Telemetry</h2>
+          <span className="section-tag">07 // GITHUB</span>
+          <h2 className="section-title">GitHub Activity</h2>
           <p className="section-subtitle">
             Live synchronization with <strong>@{PROFILE.githubUsername}</strong> repositories, robotics stacks, and experiments.
           </p>

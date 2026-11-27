@@ -33,8 +33,8 @@ export const SkillsSection: React.FC = () => {
     <section id="skills" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">SECTOR 05 // TACTICAL LOADOUT</span>
-          <h2 className="section-title">Technical Arsenal</h2>
+          <span className="section-tag">05 // SKILLS</span>
+          <h2 className="section-title">Technical Skills</h2>
           <p className="section-subtitle">
             {TOTAL_SKILL_COUNT} engineering capabilities spanning software, AI/Quantum ML, ROS2 robotics, embedded silicon, cloud systems, and CAD/control simulation.
           </p>
@@ -47,7 +47,7 @@ export const SkillsSection: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Scan arsenal (e.g. STM32, ROS2, PyTorch, Qiskit, PID, Docker)..."
+              placeholder="Search skills (e.g. STM32, ROS2, PyTorch, Qiskit, PID, Docker)..."
               aria-label="Filter technical skills"
               className="skills-search-input"
             />
@@ -66,7 +66,7 @@ export const SkillsSection: React.FC = () => {
           <div className="skills-count-badge">
             <SlidersHorizontal size={13} />
             <span>
-              SHOWING {visibleCount} / {TOTAL_SKILL_COUNT} MODULES
+              SHOWING {visibleCount} / {TOTAL_SKILL_COUNT} SKILLS
             </span>
           </div>
         </div>
@@ -98,7 +98,7 @@ export const SkillsSection: React.FC = () => {
         {filteredCategories.length === 0 ? (
           <div className="holo-panel empty-state">
             <p>
-              No modules matched <strong>&ldquo;{query}&rdquo;</strong> in the active filter.
+              No skills matched <strong>&ldquo;{query}&rdquo;</strong> in the active filter.
             </p>
             <button
               type="button"
@@ -108,7 +108,7 @@ export const SkillsSection: React.FC = () => {
                 setActiveCategory('all');
               }}
             >
-              Reset Scanner
+              Reset Filter
             </button>
           </div>
         ) : (

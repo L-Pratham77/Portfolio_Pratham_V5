@@ -7,21 +7,21 @@ export const CertificationsSection: React.FC = () => {
     <section id="certifications" className="section">
       <div className="container">
         <div className="section-header align-right-offset">
-          <span className="section-tag">SECTOR 06 // HONORS &amp; CLEARANCE</span>
+          <span className="section-tag">06 // CERTIFICATIONS &amp; ACHIEVEMENTS</span>
           <h2 className="section-title">Achievements &amp; Certifications</h2>
           <p className="section-subtitle">
             National drone technology honors, quantum machine learning credentials, data science, mobile, game development, and UI/UX certifications.
           </p>
         </div>
 
-        {/* Key Achievement Beskar Spotlight */}
+        {/* Key Achievement Spotlight */}
         {ACHIEVEMENTS.map((ach) => (
           <article key={ach.id} className="holo-panel honor-banner">
             <div className="honor-icon-wrap" aria-hidden="true">
               <Award size={32} />
             </div>
             <div className="honor-body">
-              <span className="honor-tag">KEY ACHIEVEMENT // TOP DISTINCTION</span>
+              <span className="honor-tag">KEY ACHIEVEMENT // HIGHEST SCORER</span>
               <h3 className="honor-title">{ach.title}</h3>
               <p className="honor-event">{ach.event}</p>
               <p className="honor-desc">{ach.description}</p>

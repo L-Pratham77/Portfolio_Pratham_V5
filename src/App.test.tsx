@@ -114,8 +114,8 @@ describe('Pratham Sharma Portfolio App', () => {
       })
     ).not.toBeInTheDocument();
 
-    // Open Inspect Dossier modal, confirm body scroll lock + Escape dismissal & focus restore
-    const inspectBtn = screen.getByRole('button', { name: /Inspect Dossier/i });
+    // Open View Details modal, confirm body scroll lock + Escape dismissal & focus restore
+    const inspectBtn = screen.getByRole('button', { name: /View Details/i });
     fireEvent.click(inspectBtn);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
@@ -126,7 +126,7 @@ describe('Pratham Sharma Portfolio App', () => {
     // Open again and verify explicit close button
     fireEvent.click(inspectBtn);
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Close dossier modal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Close project details modal/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     // Restore All
@@ -143,32 +143,32 @@ describe('Pratham Sharma Portfolio App', () => {
     await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
 
     const search = screen.getByLabelText(/Filter technical skills/i);
-    expect(screen.getByText(`SHOWING ${TOTAL_SKILL_COUNT} / ${TOTAL_SKILL_COUNT} MODULES`)).toBeInTheDocument();
+    expect(screen.getByText(`SHOWING ${TOTAL_SKILL_COUNT} / ${TOTAL_SKILL_COUNT} SKILLS`)).toBeInTheDocument();
 
     fireEvent.change(search, { target: { value: 'STM32' } });
-    expect(screen.getByText(`SHOWING 1 / ${TOTAL_SKILL_COUNT} MODULES`)).toBeInTheDocument();
+    expect(screen.getByText(`SHOWING 1 / ${TOTAL_SKILL_COUNT} SKILLS`)).toBeInTheDocument();
 
     fireEvent.change(search, { target: { value: 'nonexistent-module-xyz' } });
-    expect(screen.getByText(/No modules matched/i)).toBeInTheDocument();
+    expect(screen.getByText(/No skills matched/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Reset Scanner/i }));
-    expect(screen.getByText(`SHOWING ${TOTAL_SKILL_COUNT} / ${TOTAL_SKILL_COUNT} MODULES`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Reset Filter/i }));
+    expect(screen.getByText(`SHOWING ${TOTAL_SKILL_COUNT} / ${TOTAL_SKILL_COUNT} SKILLS`)).toBeInTheDocument();
   });
 
-  it('switches Kyber crystal accent colors, dismisses dropdown on outside click, toggles light mode & HUD collapse/shatter', async () => {
+  it('switches accent color themes, dismisses dropdown on outside click, toggles light mode & HUD collapse/shatter', async () => {
     render(<App />);
     await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
 
-    // Open Kyber menu and verify outside pointerdown closes it
-    const kyberBtn = screen.getByRole('button', { name: /Change Kyber crystal accent color/i });
-    fireEvent.click(kyberBtn);
-    expect(screen.getByRole('menu', { name: /Kyber Crystal themes/i })).toBeInTheDocument();
+    // Open accent menu and verify outside pointerdown closes it
+    const accentBtn = screen.getByRole('button', { name: /Change accent color theme/i });
+    fireEvent.click(accentBtn);
+    expect(screen.getByRole('menu', { name: /Accent color themes/i })).toBeInTheDocument();
     fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole('menu', { name: /Kyber Crystal themes/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('menu', { name: /Accent color themes/i })).not.toBeInTheDocument();
 
-    // Switch Kyber Crystal to Sith Crimson
-    fireEvent.click(kyberBtn);
-    fireEvent.click(screen.getByRole('menuitemradio', { name: /Sith Crimson/i }));
+    // Switch accent theme to Crimson Red
+    fireEvent.click(accentBtn);
+    fireEvent.click(screen.getByRole('menuitemradio', { name: /Crimson Red/i }));
     expect(document.documentElement.getAttribute('data-kyber')).toBe('crimson');
 
     // Toggle Light theme
@@ -187,20 +187,20 @@ describe('Pratham Sharma Portfolio App', () => {
     expect(screen.getByRole('button', { name: /^REASSEMBLE$/i })).toBeInTheDocument();
   });
 
-  it('validates empty contact payload and malformed return email gracefully', async () => {
+  it('validates empty contact message and malformed email gracefully', async () => {
     render(<App />);
     await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
 
-    fireEvent.click(screen.getByRole('button', { name: /Dispatch via Mail Client/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Send via Mail Client/i }));
     expect(
-      screen.getByText(/Please enter a transmission message before dispatching/i)
+      screen.getByText(/Please enter a message before sending/i)
     ).toBeInTheDocument();
 
     const emailInput = screen.getByPlaceholderText(/you@organization\.com/i);
     fireEvent.change(emailInput, { target: { value: 'not-an-email' } });
-    fireEvent.click(screen.getByRole('button', { name: /Dispatch via Mail Client/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Send via Mail Client/i }));
     expect(
-      screen.getByText(/Please provide a valid return email address/i)
+      screen.getByText(/Please provide a valid email address/i)
     ).toBeInTheDocument();
   });
 

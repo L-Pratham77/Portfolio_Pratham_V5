@@ -69,7 +69,7 @@ export const ProjectsSection: React.FC = () => {
     <section id="projects" className="section">
       <div className="container">
         <div className="section-header align-right-offset">
-          <span className="section-tag">SECTOR 04 // ENGINEERING MISSIONS</span>
+          <span className="section-tag">04 // PROJECTS</span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-subtitle">
             Hardware-to-AI builds spanning real-time STM32 parallel robotics, ROS2 Explainable AI rovers, autonomous UAV flight control, and IBM Qiskit quantum ML.
@@ -136,7 +136,7 @@ export const ProjectsSection: React.FC = () => {
                   onClick={(e) => handleInspect(project, e.currentTarget)}
                 >
                   <Maximize2 size={14} />
-                  <span>Inspect Dossier</span>
+                  <span>View Details</span>
                 </button>
                 {project.link && (
                   <a
@@ -177,7 +177,7 @@ export const ProjectsSection: React.FC = () => {
                 type="button"
                 className="control-btn"
                 onClick={() => setInspectProject(null)}
-                aria-label="Close dossier modal"
+                aria-label="Close project details modal"
               >
                 <X size={16} />
               </button>

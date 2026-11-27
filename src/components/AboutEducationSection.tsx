@@ -7,8 +7,8 @@ export const AboutEducationSection: React.FC = () => {
     <section id="about" className="section">
       <div className="container">
         <div className="section-header align-right-offset">
-          <span className="section-tag">SECTOR 02 // IDENTITY &amp; ACADEMY</span>
-          <h2 className="section-title">Pilot Dossier &amp; Education</h2>
+          <span className="section-tag">02 // ABOUT &amp; EDUCATION</span>
+          <h2 className="section-title">About &amp; Education</h2>
           <p className="section-subtitle">
             Bridging hardware-level control systems with intelligent autonomy, computer vision, and full-stack software.
           </p>
@@ -17,7 +17,7 @@ export const AboutEducationSection: React.FC = () => {
         <div className="about-layout">
           <article className="holo-panel dossier-card">
             <div className="panel-header">
-              <span className="panel-code">DATA-PAD // BIO-01</span>
+              <span className="panel-code">PROFILE // OVERVIEW</span>
               <UserCheck size={18} className="accent-icon" />
             </div>
 
@@ -33,19 +33,19 @@ export const AboutEducationSection: React.FC = () => {
             <dl className="dossier-meta-grid">
               <div>
                 <dt>
-                  <MapPin size={13} /> Base Coordinates
+                  <MapPin size={13} /> Location
                 </dt>
                 <dd>{PROFILE.location}</dd>
               </div>
               <div>
                 <dt>
-                  <Calendar size={13} /> Birth Cycle
+                  <Calendar size={13} /> Date of Birth
                 </dt>
                 <dd>{PROFILE.dob}</dd>
               </div>
               <div>
                 <dt>
-                  <Mail size={13} /> Subspace Mail
+                  <Mail size={13} /> Email
                 </dt>
                 <dd>
                   <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
@@ -53,7 +53,7 @@ export const AboutEducationSection: React.FC = () => {
               </div>
               <div>
                 <dt>
-                  <Phone size={13} /> Direct Comms
+                  <Phone size={13} /> Phone
                 </dt>
                 <dd>
                   <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}>{PROFILE.phone}</a>
@@ -67,7 +67,7 @@ export const AboutEducationSection: React.FC = () => {
               <article key={edu.id} className="holo-panel edu-card">
                 <div className="panel-header">
                   <span className="panel-code">
-                    ACADEMY // 0{index + 1} — {edu.tag}
+                    EDUCATION // 0{index + 1} — {edu.tag}
                   </span>
                   <GraduationCap size={18} className="accent-icon" />
                 </div>

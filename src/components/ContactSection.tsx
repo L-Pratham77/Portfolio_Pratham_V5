@@ -44,7 +44,7 @@ export const ContactSection: React.FC = () => {
   };
 
   const buildMailtoHref = () => {
-    const cleanSubject = subject.trim() || `Holonet Transmission from ${senderName.trim() || 'Visitor'}`;
+    const cleanSubject = subject.trim() || `Portfolio Inquiry from ${senderName.trim() || 'Visitor'}`;
     const bodyLines = [
       `Sender: ${senderName.trim() || 'N/A'}`,
       `Reply-To: ${senderEmail.trim() || 'N/A'}`,
@@ -57,15 +57,15 @@ export const ContactSection: React.FC = () => {
   const handleTransmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (senderEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim())) {
-      setStatusNote('Please provide a valid return email address or leave it blank.');
+      setStatusNote('Please provide a valid email address or leave it blank.');
       return;
     }
     if (!message.trim()) {
-      setStatusNote('Please enter a transmission message before dispatching.');
+      setStatusNote('Please enter a message before sending.');
       return;
     }
     const href = buildMailtoHref();
-    setStatusNote('Opening your mail client with pre-filled subspace transmission...');
+    setStatusNote('Opening your mail client with your pre-filled message...');
     window.location.href = href;
   };
 
@@ -74,7 +74,7 @@ export const ContactSection: React.FC = () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedMessage(true);
-      setStatusNote('Transmission copied to clipboard — ready to paste anywhere.');
+      setStatusNote('Message copied to clipboard — ready to paste anywhere.');
       if (msgTimerRef.current !== null) window.clearTimeout(msgTimerRef.current);
       msgTimerRef.current = window.setTimeout(() => setCopiedMessage(false), 2400);
     } catch {
@@ -86,8 +86,8 @@ export const ContactSection: React.FC = () => {
     <section id="contact" className="section contact-section">
       <div className="container">
         <div className="section-header align-right-offset">
-          <span className="section-tag">SECTOR 08 // SUBSPACE COMMS</span>
-          <h2 className="section-title">Initiate Transmission</h2>
+          <span className="section-tag">08 // CONTACT</span>
+          <h2 className="section-title">Contact</h2>
           <p className="section-subtitle">
             Open to Robotics, Embedded Systems, Autonomous Navigation, AI/ML &amp; Space Tech internships, collaborations, and R&amp;D builds.
           </p>
@@ -96,7 +96,7 @@ export const ContactSection: React.FC = () => {
         <div className="contact-grid">
           <div className="holo-panel contact-channels">
             <div className="panel-header">
-              <span className="panel-code">COMMS // DIRECT FREQUENCIES</span>
+              <span className="panel-code">CONTACT // DIRECT LINKS</span>
             </div>
 
             <div className="channel-list">
@@ -176,22 +176,22 @@ export const ContactSection: React.FC = () => {
 
           <form className="holo-panel contact-form" onSubmit={handleTransmit} noValidate>
             <div className="panel-header">
-              <span className="panel-code">DISPATCH // ENCRYPTED MESSAGE</span>
+              <span className="panel-code">MESSAGE // SEND AN EMAIL</span>
             </div>
 
             <div className="form-row">
               <label className="field">
-                <span>Your Name / Callsign</span>
+                <span>Your Name</span>
                 <input
                   type="text"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="Luke Skywalker / Recruiter Name"
+                  placeholder="Your Name / Organization"
                 />
               </label>
 
               <label className="field">
-                <span>Return Frequency (Email)</span>
+                <span>Your Email</span>
                 <input
                   type="email"
                   value={senderEmail}
@@ -212,7 +212,7 @@ export const ContactSection: React.FC = () => {
             </label>
 
             <label className="field">
-              <span>Transmission Payload *</span>
+              <span>Message *</span>
               <textarea
                 rows={4}
                 required
@@ -231,7 +231,7 @@ export const ContactSection: React.FC = () => {
             <div className="form-actions">
               <button type="submit" className="btn btn-primary">
                 <Send size={16} />
-                <span>Dispatch via Mail Client</span>
+                <span>Send via Mail Client</span>
               </button>
               <button
                 type="button"
@@ -239,7 +239,7 @@ export const ContactSection: React.FC = () => {
                 onClick={handleCopyTransmission}
               >
                 {copiedMessage ? <Check size={15} /> : <Copy size={15} />}
-                <span>{copiedMessage ? 'Copied!' : 'Copy Payload'}</span>
+                <span>{copiedMessage ? 'Copied!' : 'Copy Message'}</span>
               </button>
             </div>
           </form>
@@ -259,11 +259,11 @@ export const ContactSection: React.FC = () => {
           </span>
           <span className="footer-brand">&lt;PS /&gt;</span>
           <span>
-            Pratham Sharma • Crafted with live-action 3D polygon assembly &amp; Star Wars holocron telemetry.
+            Pratham Sharma • B.Tech Electronics Instrumentation &amp; Control (Minor in CSE)
           </span>
         </div>
         <div className="footer-right">
-          <span>MAY THE FORCE BE WITH YOUR BUILDS</span>
+          <span>LUDHIANA, INDIA • 109PRATHAM77.TECH</span>
         </div>
       </footer>
     </section>
