@@ -72,6 +72,22 @@ describe('Pratham Sharma Portfolio App', () => {
         name: /Quantum Machine Learning – Quantum SVM, KNN and Neural Network Implementations/i,
       })
     ).toBeInTheDocument();
+    expect(screen.getByAltText(/3-DOF Delta parallel robot/i)).toHaveAttribute(
+      'src',
+      '/projects/delta-robot.jpg'
+    );
+    expect(screen.getByAltText(/Six-wheel rocker-bogie autonomous agricultural rover/i)).toHaveAttribute(
+      'src',
+      '/projects/xai-rover.jpg'
+    );
+    expect(screen.getByAltText(/Custom carbon-fiber autonomous quadcopter UAV/i)).toHaveAttribute(
+      'src',
+      '/projects/drone-dfta.jpg'
+    );
+    expect(screen.getByAltText(/Quantum processor visualization/i)).toHaveAttribute(
+      'src',
+      '/projects/quantum-ml.jpg'
+    );
 
     // Achievement & Certifications
     expect(
@@ -93,15 +109,17 @@ describe('Pratham Sharma Portfolio App', () => {
       screen.getByRole('heading', { name: /Certified UI\/UX Designer/i })
     ).toBeInTheDocument();
 
-    // GitHub gracefully falls back when fetch fails
+    // GitHub gracefully falls back to verified real repo snapshot when API is rate-limited/offline
     await waitFor(() => {
-      expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument();
+      expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument();
     });
+    expect(screen.getByText('Portfolio_Pratham_V5')).toBeInTheDocument();
+    expect(screen.getByText('StockLedgerV1')).toBeInTheDocument();
   });
 
   it('filters projects by domain and opens/closes the project inspection modal', async () => {
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument());
 
     // Filter to Quantum
     fireEvent.click(screen.getByRole('tab', { name: 'Quantum' }));
@@ -140,7 +158,7 @@ describe('Pratham Sharma Portfolio App', () => {
 
   it('filters technical skills via search input and handles empty search results', async () => {
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument());
 
     const search = screen.getByLabelText(/Filter technical skills/i);
     expect(screen.getByText(`SHOWING ${TOTAL_SKILL_COUNT} / ${TOTAL_SKILL_COUNT} SKILLS`)).toBeInTheDocument();
@@ -157,7 +175,7 @@ describe('Pratham Sharma Portfolio App', () => {
 
   it('switches accent color themes, dismisses dropdown on outside click, toggles light mode & HUD collapse/shatter', async () => {
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument());
 
     // Open accent menu and verify outside pointerdown closes it
     const accentBtn = screen.getByRole('button', { name: /Change accent color theme/i });
@@ -189,7 +207,7 @@ describe('Pratham Sharma Portfolio App', () => {
 
   it('validates empty contact message and malformed email gracefully', async () => {
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument());
 
     fireEvent.click(screen.getByRole('button', { name: /Send via Mail Client/i }));
     expect(
@@ -206,7 +224,7 @@ describe('Pratham Sharma Portfolio App', () => {
 
   it('activates the mouse highlight spotlight and cursor tip on pointer movement', async () => {
     const { container } = render(<App />);
-    await waitFor(() => expect(screen.getByText(/CACHED ARCHIVE/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/VERIFIED SNAPSHOT/i)).toBeInTheDocument());
 
     const spotlight = container.querySelector('.mouse-spotlight') as HTMLElement;
     const tipCore = container.querySelector('.mouse-tip-core') as HTMLElement;

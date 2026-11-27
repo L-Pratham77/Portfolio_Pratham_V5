@@ -38,6 +38,8 @@ export interface ProjectItem {
   title: string;
   period: string;
   subtitle: string;
+  image: string;
+  imageAlt: string;
   categories: string[];
   tags: string[];
   metrics: { value: string; label: string }[];
@@ -203,6 +205,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Master–Slave Teleoperation of a 3-DOF Delta Parallel Robot',
     period: '01/2026 – Present',
     subtitle: 'Embedded Systems | Robotics | Control Systems | STM32',
+    image: '/projects/delta-robot.jpg',
+    imageAlt: '3-DOF Delta parallel robot with STM32 controller, acrylic base, and stainless-steel linkages',
     categories: ['Robotics', 'Embedded'],
     tags: [
       'STM32F411CEU6',
@@ -236,6 +240,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'XAI Autonomous Rover and Robotic Arm for Disease and Pest Detection In Crops',
     period: '06/2025',
     subtitle: 'ROS2 | Python | YOLOv8 | ResNet | OpenCV | Raspberry Pi 5 | Explainable AI',
+    image: '/projects/xai-rover.jpg',
+    imageAlt: 'Six-wheel rocker-bogie autonomous agricultural rover with 4-DOF robotic arm scanning wheat crops',
     categories: ['Robotics', 'AI & Vision', 'Embedded'],
     tags: [
       'ROS2',
@@ -268,6 +274,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Drone Flight Technology Bootcamp',
     period: '08/2025',
     subtitle: 'SwaYaan & MeitY',
+    image: '/projects/drone-dfta.jpg',
+    imageAlt: 'Custom carbon-fiber autonomous quadcopter UAV with Pixhawk flight controller and GPS mast',
     categories: ['Aerospace', 'Robotics', 'Embedded'],
     tags: [
       'Pixhawk',
@@ -299,6 +307,8 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Quantum Machine Learning – Quantum SVM, KNN and Neural Network Implementations',
     period: '12/2024',
     subtitle: 'Python | Qiskit | Quantum Computing | Machine Learning | Scikit-learn',
+    image: '/projects/quantum-ml.jpg',
+    imageAlt: 'Quantum processor visualization with glowing 3D Bloch sphere and quantum circuit traces',
     categories: ['AI & Vision', 'Quantum'],
     tags: [
       'IBM Qiskit',

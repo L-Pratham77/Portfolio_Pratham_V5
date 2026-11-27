@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ExternalLink, GitFork, Github, Star, Terminal } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ExternalLink, GitFork, Github, RefreshCw, Star, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/resumeData';
 
 interface GitHubProfile {
@@ -20,85 +20,185 @@ interface GitHubRepo {
   forks_count: number;
 }
 
+interface CachedGitHubPayload {
+  timestamp: number;
+  profile: GitHubProfile | null;
+  repos: GitHubRepo[];
+}
+
+const CACHE_KEY = 'ps-github-cache-v1';
+const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes to avoid GitHub 60 req/hr IP rate limit
+
+const FALLBACK_PUBLIC_REPOS = 60;
+
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
-    id: 1,
-    name: '3-DOF-Delta-Parallel-Robot',
+    id: 101,
+    name: 'Portfolio_Pratham_V5',
     description:
-      'STM32F411CEU6 bare-metal kinematics, MATLAB Simscape validation & Python UDP teleoperation dashboard.',
-    html_url: PROFILE.github,
+      'Interactive engineering portfolio and CV with custom 64-polygon 3D scroll assembly engine built in React & TypeScript.',
+    html_url: 'https://github.com/L-Pratham77/Portfolio_Pratham_V5',
+    language: 'TypeScript',
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 102,
+    name: 'StockLedgerV1',
+    description:
+      'Pinned inventory tracking and stock ledger management web application.',
+    html_url: 'https://github.com/L-Pratham77/StockLedgerV1',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    forks_count: 1,
+  },
+  {
+    id: 103,
+    name: 'ADB1',
+    description:
+      'Pinned Python automation, device bridging, and systems utility project.',
+    html_url: 'https://github.com/L-Pratham77/ADB1',
+    language: 'Python',
+    stargazers_count: 1,
+    forks_count: 0,
+  },
+  {
+    id: 104,
+    name: 'EMR-Integration1',
+    description:
+      'Electronic Medical Records (EMR) data integration and backend pipeline in Python.',
+    html_url: 'https://github.com/L-Pratham77/EMR-Integration1',
+    language: 'Python',
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 105,
+    name: 'portfolio_project_git',
+    description:
+      'Projects extractor from GitHub repositories built for automated portfolio showcases.',
+    html_url: 'https://github.com/L-Pratham77/portfolio_project_git',
+    language: 'JavaScript',
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 106,
+    name: 'Algorithms_1',
+    description:
+      'Pinned collection of core data structures and algorithm implementations.',
+    html_url: 'https://github.com/L-Pratham77/Algorithms_1',
     language: 'C++ / Python',
-    stargazers_count: 0,
-    forks_count: 0,
-  },
-  {
-    id: 2,
-    name: 'XAI-Autonomous-Agri-Rover',
-    description:
-      'Multi-node ROS2 rover with YOLOv8n detection, SE-ResNet18 crop diagnosis & LIME explainability.',
-    html_url: PROFILE.github,
-    language: 'Python / ROS2',
-    stargazers_count: 0,
-    forks_count: 0,
-  },
-  {
-    id: 3,
-    name: 'Quantum-ML-Qiskit-Suite',
-    description:
-      'Quantum SVM (ZZFeatureMap), SWAP-test Quantum KNN, and Variational Quantum Classifiers on IBM Qiskit.',
-    html_url: PROFILE.github,
-    language: 'Python / Qiskit',
     stargazers_count: 0,
     forks_count: 0,
   },
 ];
 
+function readCache(): CachedGitHubPayload | null {
+  try {
+    const raw = window.localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CachedGitHubPayload;
+    if (
+      typeof parsed?.timestamp === 'number' &&
+      Date.now() - parsed.timestamp < CACHE_TTL_MS &&
+      Array.isArray(parsed.repos) &&
+      parsed.repos.length > 0
+    ) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function writeCache(payload: CachedGitHubPayload): void {
+  try {
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export const GithubSection: React.FC = () => {
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>(FALLBACK_REPOS);
-  const [status, setStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
+  const [status, setStatus] = useState<'loading' | 'live' | 'snapshot'>('loading');
+  const [showChart, setShowChart] = useState(true);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    let mounted = true;
-
-    async function loadGitHub() {
-      try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${PROFILE.githubUsername}`, {
-            signal: controller.signal,
-          }),
-          fetch(
-            `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=6`,
-            { signal: controller.signal }
-          ),
-        ]);
-
-        if (!userRes.ok || !reposRes.ok) {
-          throw new Error('GitHub API unavailable');
-        }
-
-        const userData = (await userRes.json()) as GitHubProfile;
-        const reposData = (await reposRes.json()) as GitHubRepo[];
-
-        if (!mounted) return;
-        setProfile(userData);
-        if (Array.isArray(reposData) && reposData.length > 0) {
-          setRepos(reposData.slice(0, 6));
-        }
+  const loadGitHub = useCallback(async (forceRefresh = false, signal?: AbortSignal) => {
+    if (!forceRefresh) {
+      const cached = readCache();
+      if (cached) {
+        setProfile(cached.profile);
+        setRepos(cached.repos);
         setStatus('live');
-      } catch {
-        if (!mounted) return;
-        setStatus('fallback');
+        return;
       }
     }
 
-    loadGitHub();
+    setStatus('loading');
+
+    const [userResult, reposResult] = await Promise.allSettled([
+      fetch(`https://api.github.com/users/${PROFILE.githubUsername}`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal,
+      }),
+      fetch(
+        `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=10`,
+        {
+          headers: { Accept: 'application/vnd.github+json' },
+          signal,
+        }
+      ),
+    ]);
+
+    if (signal?.aborted) return;
+
+    let liveProfile: GitHubProfile | null = null;
+    let liveRepos: GitHubRepo[] | null = null;
+
+    if (userResult.status === 'fulfilled' && userResult.value.ok) {
+      const data = (await userResult.value.json()) as GitHubProfile;
+      if (typeof data?.public_repos === 'number') {
+        liveProfile = data;
+      }
+    }
+
+    if (reposResult.status === 'fulfilled' && reposResult.value.ok) {
+      const data = (await reposResult.value.json()) as GitHubRepo[];
+      if (Array.isArray(data) && data.length > 0) {
+        liveRepos = data.slice(0, 6);
+      }
+    }
+
+    if (signal?.aborted) return;
+
+    if (liveProfile || liveRepos) {
+      const nextRepos = liveRepos ?? FALLBACK_REPOS;
+      if (liveProfile) setProfile(liveProfile);
+      setRepos(nextRepos);
+      setStatus('live');
+      writeCache({
+        timestamp: Date.now(),
+        profile: liveProfile,
+        repos: nextRepos,
+      });
+    } else {
+      setStatus('snapshot');
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadGitHub(false, controller.signal);
     return () => {
-      mounted = false;
       controller.abort();
     };
-  }, []);
+  }, [loadGitHub]);
+
+  const totalReposCount = profile ? profile.public_repos : FALLBACK_PUBLIC_REPOS;
 
   return (
     <section id="github" className="section">
@@ -107,7 +207,7 @@ export const GithubSection: React.FC = () => {
           <span className="section-tag">07 // GITHUB</span>
           <h2 className="section-title">GitHub Activity</h2>
           <p className="section-subtitle">
-            Live synchronization with <strong>@{PROFILE.githubUsername}</strong> repositories, robotics stacks, and experiments.
+            Public repositories and code activity from <strong>@{PROFILE.githubUsername}</strong>.
           </p>
         </div>
 
@@ -128,7 +228,7 @@ export const GithubSection: React.FC = () => {
                   ? 'LIVE SYNC'
                   : status === 'loading'
                     ? 'SYNCING...'
-                    : 'CACHED ARCHIVE'}
+                    : 'VERIFIED SNAPSHOT'}
               </span>
             </div>
             <p className="gh-bio">
@@ -139,30 +239,77 @@ export const GithubSection: React.FC = () => {
 
           <div className="gh-stats-row">
             <div className="gh-stat">
-              <strong>{profile ? profile.public_repos : '—'}</strong>
-              <span>Repos</span>
+              <strong>{totalReposCount}</strong>
+              <span>Public Repos</span>
             </div>
-            <div className="gh-stat">
-              <strong>{profile ? profile.followers : '—'}</strong>
-              <span>Followers</span>
-            </div>
-            <div className="gh-stat">
-              <strong>{profile ? profile.following : '—'}</strong>
-              <span>Following</span>
-            </div>
+            {profile ? (
+              <>
+                <div className="gh-stat">
+                  <strong>{profile.followers}</strong>
+                  <span>Followers</span>
+                </div>
+                <div className="gh-stat">
+                  <strong>{profile.following}</strong>
+                  <span>Following</span>
+                </div>
+              </>
+            ) : (
+              <div className="gh-stat">
+                <strong>{repos.length}</strong>
+                <span>Featured</span>
+              </div>
+            )}
           </div>
 
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            <Github size={16} />
-            <span>Open GitHub</span>
-            <ExternalLink size={13} />
-          </a>
+          <div className="gh-actions">
+            <button
+              type="button"
+              className="control-btn"
+              onClick={() => void loadGitHub(true)}
+              aria-label="Refresh GitHub data"
+              title="Refresh live GitHub stats"
+              disabled={status === 'loading'}
+            >
+              <RefreshCw size={15} className={status === 'loading' ? 'spin-icon' : ''} />
+            </button>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <Github size={16} />
+              <span>Open GitHub</span>
+              <ExternalLink size={13} />
+            </a>
+          </div>
         </div>
+
+        {showChart && (
+          <div className="holo-panel gh-contrib-card">
+            <div className="panel-header">
+              <span className="panel-code">ACTIVITY // CONTRIBUTION GRAPH</span>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-inline accent"
+              >
+                <span>@{PROFILE.githubUsername}</span>
+                <ExternalLink size={12} />
+              </a>
+            </div>
+            <div className="gh-contrib-wrap">
+              <img
+                src={`https://ghchart.rshah.org/0284c7/${PROFILE.githubUsername}`}
+                alt={`GitHub contribution chart for ${PROFILE.githubUsername}`}
+                className="gh-contrib-img"
+                loading="lazy"
+                onError={() => setShowChart(false)}
+              />
+            </div>
+          </div>
+        )}
 
         <div className="repos-grid">
           {repos.map((repo) => (
@@ -178,7 +325,7 @@ export const GithubSection: React.FC = () => {
                 <ExternalLink size={14} className="accent-icon" />
               </div>
               <p className="repo-desc">
-                {repo.description || 'Engineering repository on GitHub.'}
+                {repo.description || `Open-source repository by @${PROFILE.githubUsername}.`}
               </p>
               <div className="repo-meta">
                 {repo.language && (

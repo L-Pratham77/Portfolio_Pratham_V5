@@ -94,6 +94,26 @@ export const ProjectsSection: React.FC = () => {
         <div className="projects-grid">
           {filteredProjects.map((project) => (
             <article key={project.id} className="holo-panel project-card">
+              <button
+                type="button"
+                className="project-media"
+                onClick={(e) => handleInspect(project, e.currentTarget)}
+                aria-label={`Open full details for ${project.title}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  width={1200}
+                  height={675}
+                />
+                <span className="project-media-vignette" aria-hidden="true" />
+                <span className="project-media-badge">
+                  <Maximize2 size={11} />
+                  <span>Preview</span>
+                </span>
+              </button>
+
               <div className="panel-header">
                 <span className="panel-code">{project.codename}</span>
                 <span className="project-period">
@@ -181,6 +201,15 @@ export const ProjectsSection: React.FC = () => {
               >
                 <X size={16} />
               </button>
+            </div>
+
+            <div className="modal-media">
+              <img
+                src={inspectProject.image}
+                alt={inspectProject.imageAlt}
+                width={1200}
+                height={675}
+              />
             </div>
 
             <h3 id="modal-project-title" className="modal-title">
